@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Herramientas Digitales</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#1b1b1b;background:#f4f9fc;}
+  a{text-decoration:none;color:inherit}
+
+  /* Tonalidades azules */
+  :root{
+    --blue-dark:#1b3b5a;
+    --blue-med:#3e6d9c;
+    --blue-light:#aacde3;
+    --blue-pale:#e1f0fb;
+    --accent:#2c5d85;
+    --muted:#6b6b6b;
+    --maxw:1000px;
+  }
+
+  .wrap{max-width:1000px;margin:0 auto;padding:20px;}
+  header{display:flex;align-items:center;justify-content:space-between;padding:20px;background:var(--blue-med);border-radius:10px;color:#f4f9fc;}
+  .logo{font-weight:700;font-size:20px}
+  nav ul{display:flex;gap:18px;list-style:none}
+  nav ul li a{padding:6px 12px;border-radius:6px;background:rgba(255,255,255,0.2)}
+
+  /* Hero */
+  .hero{background:var(--blue-light);padding:60px 20px;text-align:center;border-radius:12px;margin:20px 0;}
+  .hero h1{font-size:56px;font-weight:700;color:var(--blue-dark);margin-bottom:12px;}
+  .hero p{font-size:18px;color:var(--accent);}
+
+  /* Secciones */
+  section{margin-bottom:30px;}
+  h2{color:var(--blue-dark);margin-bottom:12px;}
+  p{margin-bottom:10px;color:#333;}
+  
+  .card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 4px 12px rgba(0,0,0,0.1);margin-bottom:20px;}
+  label{display:block;margin:12px 0 6px;font-weight:500;}
+  input[type=text], textarea, select{width:100%;padding:10px;border-radius:8px;border:1px solid #cce0f0;}
+  textarea{resize:vertical;}
+  .btn{background:var(--blue-med);color:#f4f9fc;padding:10px 16px;border:none;border-radius:8px;font-weight:600;cursor:pointer;margin-top:10px;}
+  .btn:hover{background:var(--blue-dark);}
+
+  /* Grid info */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .placeholder{background:#fff;border-radius:12px;padding:30px;min-height:250px;box-shadow:0 2px 8px rgba(0,0,0,0.08);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#333;font-size:16px;text-align:center;}
+  
+  /* Galleta */
+  .fortune-cookie{width:60px;height:60px;cursor:pointer;margin:0 auto;display:block;margin-bottom:40px;transition:transform 0.2s;}
+  .fortune-cookie:hover{transform:scale(1.2);}
+  
+  canvas{max-width:100%;}
+
+  @media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="logo">Herramientas Digitales</div>
+    <nav>
+      <ul>
+        <li><a href="#encuesta">Encuesta</a></li>
+        <li><a href="#info">Información</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Herramientas Digitales</h1>
+    <p>Ayudanos a mejorar la participación ciudadana usando tecnología</p>
+  </section>
+
+  <!-- Encuesta -->
+  <section id="encuesta" class="card">
+    <h2>Encuesta rápida</h2>
+    <form id="surveyForm">
+      <label>1) ¿Con qué frecuencia usas herramientas digitales para comunicarte en temas ciudadanos?</label>
+      <select required>
+        <option value="">--Selecciona--</option>
+        <option>Nunca</option>
+        <option>A veces</option>
+        <option>Frecuentemente</option>
+        <option>Siempre</option>
+      </select>
+
+      <label>2) ¿Qué medios sueles usar?</label>
+      <input type="text" placeholder="pon tu respuesta">
+
+      <label>3) ¿Qué tan importante es verificar la información?</label>
+      <select required>
+        <option value="">--Selecciona--</option>
+        <option>Nada importante</option>
+        <option>Poco importante</option>
+        <option>Importante</option>
+        <option>Muy importante</option>
+      </select>
+
+      <label>4) ¿Has recibido información falsa alguna vez?</label>
+      <select required>
+        <option value="">--Selecciona--</option>
+        <option>Sí</option>
+        <option>No</option>
+      </select>
+
+      <label>5) Temas que te gustaría comunicar:</label>
+      <textarea placeholder="pon tu repuesta"></textarea>
+
+      <button class="btn" type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <!-- Info con textos y gráfico -->
+  <section id="info" class="grid">
+    <div class="placeholder">
+      <p>En distintos países ya se han probado herramientas 
+        digitales que acercan a los gobiernos con la gente. En Brasil, 
+        las comunidades votan en línea proyectos que reciben inversión pública. 
+        En México, existen apps para reportar baches o basura que llegan directo
+         a las autoridades. En Uruguay, el Gobierno Abierto permite consultar datos públicos 
+         y proponer mejoras. Estos ejemplos
+         muestran que la participación digital puede dar resultados reales.</p>
+    </div>
+    <div class="placeholder">
+      <p>La ciudadanía digital es la capacidad de usar internet
+         para participar en la vida pública. No se trata solo de redes sociales, 
+         sino de informarse, opinar, exigir cuentas y colaborar en línea. Ser ciudadano
+         digital también significa
+         respetar a otros y reconocer que nuestras acciones virtuales tienen un impacto real.</p>
+    </div>
+    <div class="placeholder">
+      <p>En internet circula mucha información falsa, por eso es clave verificar lo que recibimos. 
+        Revisar la fuente, comprobar la fecha y contrastar en distintos medios ayuda a no caer en rumores. 
+        Desconfiar de titulares exagerados también evita que compartamos
+         noticias engañosas.</p>
+    </div>
+    <div class="placeholder">
+      <h3>En torno al uso de la ciudadanía digital</h3>
+      <!-- Aquí se genera el gráfico -->
+      <canvas id="grafico"></canvas>
+    </div>
+  </section>
+
+  <!-- Galleta de la fortuna -->
+  <section id="fortuna">
+    <img src="OIP (1).jpg" 
+         alt="Galleta de la fortuna" 
+         class="fortune-cookie" 
+         onclick="showFortune()">
+    <p style="text-align:center; color:var(--muted); margin-top:10px;">
+      Haz clic en la galleta para recibir un mensaje bonito.
+    </p>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="card">
+    <h2>Contacto</h2>
+    <p>Podés escribirnos a: 27.mendoza.camilaexternado.edu.sv</p>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Galleta
+  function showFortune(){
+    alert("🌟 Recuerda: Cada pequeña acción por tu comunidad hace una gran diferencia. ¡Sigue participando!");
+  }
+
+  // Gráfico de pastel
+  const ctx = document.getElementById('grafico');
+  new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: [
+        'Sí se debería usar (30%)',
+        'No se debería usar (20%)',
+        'No está seguro (15%)',
+        'Solo se debería usar si se mejora (35%)'
+      ],
+      datasets: [{
+        data: [30,20,15,35],
+        backgroundColor: [
+          '#2c5d85',  // azul fuerte
+          '#aacde3',  // azul claro
+          '#3e6d9c',  // azul medio
+          '#6b6b6b'   // gris elegante
+        ],
+        borderColor: '#fff',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      plugins: {
+        legend: {
+          labels: {
+            color: '#1b3b5a',
+            font: { size: 14 }
+          }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
